@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="dv" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQEERA | ފަޤީރާ</title>
+<link rel="icon" type="image/png" href="favicon-logo.png">
+<link rel="apple-touch-icon" href="favicon-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thaana:wght@400;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ===== Custom Dhivehi fonts (files sit next to index.html) ===== */
+  @font-face{font-family:'aammufkF';src:url('aammufkF.ttf') format('truetype');font-display:swap}
+  @font-face{font-family:'MV Waheed';src:url('MV_Waheed.otf') format('opentype');font-display:swap}
+
+  :root{
+    --red:#00a82d; --red-dark:#00851f; --brand:#00dd33; --orange:#ff7f00; --orange-mid:#ff9a33; --orange-soft:#ffbf80; --ink:#111827; --muted:#6b7280;
+    --line:#e5e7eb; --bg:#ffffff; --soft:#f6f7f9; --navy:#0f172a;
+    --radius:10px; --max:1280px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'MV Waheed','Noto Sans Thaana','Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.9;-webkit-font-smoothing:antialiased}
+  html[lang="en"] body{font-family:'Inter','Noto Sans Thaana',system-ui,sans-serif;line-height:1.55}
+  /* Headings in aammufkF (Dhivehi mode); English mode keeps Inter */
+  html[lang="dv"] :is(h1,h2,h3,h4,.logo .mark){font-family:'aammufkF','MV Waheed','Noto Sans Thaana',sans-serif;font-weight:normal}
+  html[lang="dv"] button,html[lang="dv"] input{font-family:'MV Waheed','Noto Sans Thaana',sans-serif}
+  img{max-width:100%;display:block;object-fit:cover}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+
+  /* ===== Top bar ===== */
+  .topbar{background:var(--navy);border-bottom:3px solid var(--orange);color:#cbd5e1;font-size:13px}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:36px;gap:12px}
+  .topbar .date{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lang-switch{display:flex;border:1px solid #334155;border-radius:999px;overflow:hidden}
+  .lang-switch button{padding:2px 14px;font-size:13px;color:#cbd5e1}
+  .lang-switch button.active{background:var(--red);color:#fff}
+
+  /* ===== Header ===== */
+  header.site{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  .hdr{display:flex;align-items:center;justify-content:space-between;height:84px;gap:16px}
+  .logo{display:flex;flex-direction:column;align-items:center;line-height:1}
+  .logo .mark{font-size:38px;font-weight:700;color:var(--red);letter-spacing:.5px}
+  html[lang="en"] .logo .mark{font-family:'Inter';font-weight:800;font-size:30px;letter-spacing:2px}
+  .logo-img{height:56px;width:auto;object-fit:contain}
+  @media (max-width:960px){.logo-img{height:44px}}
+  .logo small{font-family:'Inter';font-size:10px;color:var(--red);margin-top:4px}
+  nav.main ul{display:flex;list-style:none;gap:4px;align-items:center}
+  nav.main a{display:block;padding:8px 12px;border-radius:8px;font-weight:600;font-size:17px;transition:.2s}
+  html[lang="en"] nav.main a{font-size:15px}
+  nav.main a:hover,nav.main a.active{color:var(--red);background:#e6fbeb}
+  .more-btn{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}
+  .actions{display:flex;align-items:center;gap:10px}
+  .btn{padding:10px 24px;border-radius:999px;font-weight:600;font-size:15px;transition:.2s;white-space:nowrap}
+  .btn-dark{background:var(--navy);color:#fff}
+  .btn-dark:hover{background:#1e293b}
+  .btn-outline{border:1.5px solid var(--ink)}
+  .btn-outline:hover{background:var(--ink);color:#fff}
+  .icon-btn{width:42px;height:42px;display:grid;place-items:center;border-radius:50%}
+  .icon-btn:hover{background:var(--soft)}
+  .burger{display:none}
+
+  /* search panel */
+  .search-panel{display:none;border-top:1px solid var(--line);padding:14px 0;background:#fff}
+  .search-panel.open{display:block}
+  .search-panel form{display:flex;gap:10px}
+  .search-panel input{flex:1;padding:12px 18px;border:1.5px solid var(--line);border-radius:999px;font:inherit;outline:none}
+  .search-panel input:focus{border-color:var(--red)}
+
+  /* mobile drawer */
+  .drawer{position:fixed;inset:0;background:rgba(15,23,42,.5);opacity:0;visibility:hidden;transition:.25s;z-index:100}
+  .drawer.open{opacity:1;visibility:visible}
+  .drawer-panel{position:absolute;top:0;bottom:0;right:0;width:min(320px,86vw);background:#fff;padding:24px;transform:translateX(100%);transition:.3s;overflow-y:auto}
+  html[dir="ltr"] .drawer-panel{right:auto;left:0;transform:translateX(-100%)}
+  .drawer.open .drawer-panel{transform:none}
+  .drawer-panel ul{list-style:none;margin:20px 0}
+  .drawer-panel li a{display:block;padding:12px 4px;border-bottom:1px solid var(--line);font-weight:600;font-size:17px}
+  .drawer-panel .btn{display:block;text-align:center;margin-top:10px}
+  .drawer-head{display:flex;justify-content:space-between;align-items:center}
+
+  /* ===== Breaking ticker ===== */
+  .ticker{background:var(--red);color:#fff;overflow:hidden}
+  .ticker .wrap{display:flex;align-items:center;gap:14px;height:44px}
+  .ticker .label{background:var(--orange);color:#fff;font-weight:700;padding:2px 12px;border-radius:6px;white-space:nowrap;font-size:14px}
+  .ticker .track{overflow:hidden;flex:1;white-space:nowrap}
+  .ticker .track span{display:inline-block;padding-inline-start:100%;animation:scroll-rtl 30s linear infinite}
+  html[dir="ltr"] .ticker .track span{animation-name:scroll-ltr}
+  @keyframes scroll-rtl{to{transform:translateX(100%)}}
+  @keyframes scroll-ltr{to{transform:translateX(-100%)}}
+  .ticker .track:hover span{animation-play-state:paused}
+
+  /* ===== Hero 3-column ===== */
+  .hero{display:grid;grid-template-columns:1fr 2fr 1fr;gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}
+  .col{min-width:0}
+  .col-side{border-inline-start:1px solid var(--line);padding-inline-start:20px}
+  .col-ads{border-inline-end:1px solid var(--line);padding-inline-end:20px}
+  .feature-card img{width:100%;aspect-ratio:4/3;border-radius:4px}
+  .feature-card h2{font-size:26px;line-height:1.7;margin:14px 0 8px}
+  html[lang="en"] .feature-card h2{line-height:1.25}
+  .feature-card p{color:#374151;font-size:16px}
+  .meta{display:flex;gap:16px;align-items:center;margin-top:12px;color:var(--muted);font-size:14px;font-family:'Inter','Noto Sans Thaana'}
+  .meta .pill{border:1px solid var(--line);border-radius:999px;padding:2px 12px;display:flex;align-items:center;gap:6px}
+  .meta span{display:flex;align-items:center;gap:6px}
+  .meta svg{width:15px;height:15px}
+
+  /* slider */
+  .slider{position:relative;overflow:hidden;border-radius:4px}
+  .slides{display:flex;transition:transform .5s ease}
+  .slide{min-width:100%;position:relative}
+  .slide img{width:100%;aspect-ratio:4/3;max-height:580px}
+  .slide .cap{position:absolute;inset-inline:0;bottom:0;padding:60px 24px 22px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+  .slide .cap .tag{background:var(--orange);padding:1px 12px;border-radius:4px;font-size:13px;font-weight:600}
+  .slide .cap h1{font-size:30px;line-height:1.6;margin-top:10px}
+  html[lang="en"] .slide .cap h1{line-height:1.2}
+  .slider-ctrl{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+  .dots{display:flex;gap:8px}
+  .dots button{width:10px;height:10px;border-radius:50%;background:#d1d5db}
+  .dots button.active{background:var(--red);width:26px;border-radius:999px}
+  .arrows{display:flex;gap:8px}
+  .arrows button{border:1px solid var(--line);border-radius:999px;padding:6px 18px;display:flex;align-items:center;gap:6px;font-weight:600}
+  .arrows button:hover{border-color:var(--red);color:var(--red)}
+  html[dir="ltr"] .arrows svg{transform:scaleX(-1)}
+
+  /* ad box */
+  .ad-label{font-family:'Inter';font-size:12px;color:var(--muted);text-align:end;margin-bottom:4px}
+  .ad-box{border:1px solid var(--line);padding:18px;text-align:center;background:linear-gradient(160deg,#fff4e8,#e8fbed)}
+  .ad-box h3{color:var(--red);font-size:22px;line-height:1.7}
+  .ad-box p{font-size:15px;margin:8px 0;color:#00851f}
+  .ad-box .ad-strip{background:var(--orange);color:#fff;padding:8px;margin-top:12px;border-radius:4px;font-family:'Inter';font-weight:700;font-size:18px;direction:ltr}
+  .ad-box img{border-radius:6px;aspect-ratio:16/10;width:100%;margin-bottom:12px}
+
+  .mini{display:flex;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .mini:last-child{border-bottom:none}
+  .mini img{width:110px;height:80px;border-radius:4px;flex-shrink:0}
+  .mini h4{font-size:15px;line-height:1.8}
+  html[lang="en"] .mini h4{line-height:1.35}
+  .mini .meta{margin-top:6px;font-size:12px}
+
+  /* ===== Sections ===== */
+  .section{padding:36px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;border-bottom:3px solid var(--ink);padding-bottom:8px}
+  .sec-head h2{font-size:24px;display:flex;align-items:center;gap:10px}
+  .sec-head h2::before{content:"";width:18px;height:26px;background:linear-gradient(90deg,var(--orange-soft) 0 30%,transparent 30% 38%,var(--orange-mid) 38% 66%,transparent 66% 74%,var(--orange) 74%);transform:skewX(-20deg);border-radius:2px}
+  .sec-head a{color:var(--red);font-weight:600;font-size:15px}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .card{display:flex;flex-direction:column;transition:.2s}
+  .card:hover h3{color:var(--red)}
+  .card .thumb{overflow:hidden;border-radius:6px}
+  .card img{width:100%;aspect-ratio:16/10;transition:transform .4s}
+  .card:hover img{transform:scale(1.05)}
+  .card .cat{color:var(--red);font-size:13px;font-weight:700;margin-top:10px}
+  .card h3{font-size:18px;line-height:1.75;margin-top:4px;transition:.2s}
+  html[lang="en"] .card h3{line-height:1.3}
+
+  .split{display:grid;grid-template-columns:2fr 1fr;gap:32px}
+  .list-item{display:grid;grid-template-columns:240px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .list-item img{width:100%;aspect-ratio:16/10;border-radius:6px}
+  .list-item h3{font-size:20px;line-height:1.7}
+  html[lang="en"] .list-item h3{line-height:1.3}
+  .list-item p{color:#4b5563;font-size:15px;margin-top:6px}
+
+  .most-read ol{list-style:none;counter-reset:mr}
+  .most-read li{counter-increment:mr;display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  .most-read li::before{content:counter(mr);font-family:'Inter';font-size:34px;font-weight:800;color:var(--orange-soft);line-height:1;min-width:34px}
+  .most-read li a{font-weight:600;font-size:16px;line-height:1.8}
+  html[lang="en"] .most-read li a{line-height:1.35}
+  .most-read li a:hover{color:var(--red)}
+
+  .newsletter{background:var(--navy);color:#fff;border-radius:var(--radius);padding:24px;margin-top:26px}
+  .newsletter h3{font-size:20px}
+  .newsletter p{color:#cbd5e1;font-size:14px;margin:6px 0 14px}
+  .newsletter form{display:flex;flex-direction:column;gap:10px}
+  .newsletter input{padding:12px 16px;border-radius:8px;border:none;font:inherit}
+  .newsletter button{background:var(--red);color:#fff;padding:12px;border-radius:8px;font-weight:700}
+  .newsletter button:hover{background:var(--red-dark)}
+
+  /* video strip */
+  .video-sec{background:var(--navy);color:#fff}
+  .video-sec .sec-head{border-color:#334155}
+  .video-sec .sec-head a{color:var(--brand)}
+  .vcard{position:relative;border-radius:8px;overflow:hidden}
+  .vcard img{width:100%;aspect-ratio:16/10;opacity:.85}
+  .vcard .play{position:absolute;inset:0;display:grid;place-items:center}
+  .vcard .play span{width:58px;height:58px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;background:rgba(0,0,0,.35);transition:.2s}
+  .vcard:hover .play span{background:var(--red);border-color:var(--red)}
+  .vcard .dur{position:absolute;bottom:10px;inset-inline-start:10px;background:rgba(0,0,0,.7);padding:0 8px;border-radius:4px;font-family:'Inter';font-size:13px}
+  .vtitle{font-size:16px;margin-top:10px;line-height:1.7}
+  html[lang="en"] .vtitle{line-height:1.35}
+
+  /* footer */
+  footer{background:#0b1120;color:#94a3b8;padding:46px 0 20px}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px}
+  footer h4{color:#fff;margin-bottom:12px;font-size:17px}
+  footer ul{list-style:none}
+  footer li{padding:4px 0}
+  footer a:hover{color:#fff}
+  .socials{display:flex;gap:10px;margin-top:14px}
+  .socials a{width:38px;height:38px;border-radius:50%;background:#1e293b;display:grid;place-items:center}
+  .socials a:hover{background:var(--red)}
+  .socials svg{width:18px;height:18px;fill:#fff}
+  .copy{border-top:1px solid #1e293b;margin-top:30px;padding-top:18px;text-align:center;font-size:14px}
+
+  .to-top{position:fixed;bottom:20px;inset-inline-end:20px;width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,168,45,.4);opacity:0;visibility:hidden;transition:.3s;z-index:40}
+  .to-top.show{opacity:1;visibility:visible}
+
+  /* ===== Responsive ===== */
+  @media (max-width:1100px){
+    nav.main a{padding:8px 8px;font-size:15px}
+    .grid-4{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:960px){
+    nav.main,.actions .btn{display:none}
+    .burger{display:grid}
+    .hdr{height:68px}
+    .hero{grid-template-columns:1fr 1fr}
+    .col-main{grid-column:1/-1;order:-1}
+    .col-ads,.col-side{border:none;padding:0}
+    .split{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 14px}
+    .hero{grid-template-columns:1fr}
+    .slide .cap h1{font-size:21px}
+    .slide img{aspect-ratio:4/3.4}
+    .grid-4{grid-template-columns:1fr 1fr;gap:14px}
+    .card h3{font-size:15px}
+    .list-item{grid-template-columns:120px 1fr;gap:12px}
+    .list-item h3{font-size:16px}
+    .list-item p{display:none}
+    .feature-card h2{font-size:22px}
+    .foot-grid{grid-template-columns:1fr}
+    .topbar .date{font-size:12px}
+    .logo .mark{font-size:32px}
+  }
+  @media (max-width:400px){
+    .grid-4{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="date" id="today"></div>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button id="btn-dv" class="active" onclick="setLang('dv')">ދިވެހި</button>
+      <button id="btn-en" onclick="setLang('en')" style="font-family:Inter">English</button>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="site">
+  <div class="wrap hdr">
+    <a href="#" class="logo" aria-label="FAQEERA">
+      <img class="logo-img" src="main-logo.png" alt="FAQEERA">
+    </a>
+
+    <nav class="main" aria-label="Main">
+      <ul>
+        <li><a href="#" class="active" data-en="News">ޚަބަރު</a></li>
+        <li><a href="#latest" data-en="Reports">ރިޕޯޓު</a></li>
+        <li><a href="#latest" data-en="Business">ވިޔަފާރި</a></li>
+        <li><a href="#latest" data-en="Sports">ކުޅިވަރު</a></li>
+        <li><a href="#latest" data-en="World">ދުނިޔެ</a></li>
+        <li><a href="#latest" data-en="Education">ތައުލީމު</a></li>
+        <li><a href="#videos" data-en="Video">ވީޑިއޯ</a></li>
+        <li><button class="more-btn" aria-label="More" onclick="toggleDrawer(true)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </button></li>
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <button class="icon-btn" aria-label="Search" onclick="toggleSearch()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </button>
+      <a href="#" class="btn btn-outline" data-en="Register">ރަޖިސްޓަރ</a>
+      <a href="#" class="btn btn-dark" data-en="Login">ލޮގިން</a>
+      <button class="icon-btn burger" aria-label="Menu" onclick="toggleDrawer(true)">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="search-panel" id="searchPanel">
+    <div class="wrap">
+      <form onsubmit="event.preventDefault()">
+        <input type="search" placeholder="ޚަބަރެއް ހޯދާ..." data-en-ph="Search news...">
+        <button class="btn btn-dark" data-en="Search">ހޯދާ</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile drawer -->
+<div class="drawer" id="drawer" onclick="if(event.target===this)toggleDrawer(false)">
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <span class="logo"><img class="logo-img" src="main-logo.png" alt="FAQEERA"></span>
+      <button class="icon-btn" aria-label="Close" onclick="toggleDrawer(false)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <ul>
+      <li><a href="#" data-en="News">ޚަބަރު</a></li>
+      <li><a href="#latest" data-en="Reports">ރިޕޯޓު</a></li>
+      <li><a href="#latest" data-en="Business">ވިޔަފާރި</a></li>
+      <li><a href="#latest" data-en="Sports">ކުޅިވަރު</a></li>
+      <li><a href="#latest" data-en="World">ދުނިޔެ</a></li>
+      <li><a href="#latest" data-en="Education">ތައުލީމު</a></li>
+      <li><a href="#latest" data-en="Lifestyle">ލައިފްސްޓައިލް</a></li>
+      <li><a href="#videos" data-en="Video">ވީޑިއޯ</a></li>
+    </ul>
+    <a href="#" class="btn btn-dark" data-en="Login">ލޮގިން</a>
+    <a href="#" class="btn btn-outline" data-en="Register">ރަޖިސްޓަރ</a>
+  </div>
+</div>
+
+<!-- Breaking ticker -->
+<div class="ticker">
+  <div class="wrap">
+    <span class="label" data-en="Breaking">އާ ޚަބަރު</span>
+    <div class="track"><span data-en="Dhivehi Language Week celebrated in schools across the country &nbsp;•&nbsp; Heavy rain floods several roads in Malé &nbsp;•&nbsp; Tourist arrivals rise this month &nbsp;•&nbsp; National team reaches the final">ސްކޫލުތަކުގައި ދިވެހި ބަހުގެ ހަފްތާ ފާހަގަކުރަނީ &nbsp;•&nbsp; ވާރޭ ވެހުމުން މާލޭގެ ބައެއް މަގުތަކުގައި ފެން އެޅިއްޖެ &nbsp;•&nbsp; މި މަހު ފަތުރުވެރިން ޒިޔާރަތްކުރުން އިތުރުވެއްޖެ &nbsp;•&nbsp; ޤައުމީ ޓީމު ފައިނަލަށް</span></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <!-- Side feature (right in RTL) -->
+    <div class="col col-side">
+      <article class="feature-card">
+        <a href="#"><img src="https://picsum.photos/seed/faqeera-rain/720/540" alt=""></a>
+        <a href="#"><h2 data-en="Heavy rain floods several roads in Malé, teams working through the night">ވާރޭ ވެހުމުން މާލޭގެ ބައެއް މަގުތަކުގައި ފެން އެޅިއްޖެ، ރޭގަނޑުވެސް މަސައްކަތްކުރަނީ</h2></a>
+        <p data-en="Emergency teams have been deployed to pump water from the worst-affected areas, and residents are asked to take extra care on the roads.">ގިނައިން ފެން އެޅިފައިވާ ސަރަހައްދުތަކުން ފެން ނަގުމަށް ޓީމުތައް މަސައްކަތްކުރަމުން ދާއިރު، މަގުމަތީގައި އިތުރަށް ސަމާލުވުމަށް އެދިއްޖެ.</p>
+        <div class="meta">
+          <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>2</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b data-en="4 hrs">4 ގަޑިއިރު</b></span>
+        </div>
+      </article>
+    </div>
+
+    <!-- Main slider -->
+    <div class="col col-main">
+      <div class="slider">
+        <div class="slides" id="slides">
+          <div class="slide">
+            <img src="https://picsum.photos/seed/faqeera-hero1/1200/900" alt="">
+            <div class="cap">
+              <span class="tag" data-en="Education">ތައުލީމު</span>
+              <h1 data-en="Dhivehi Language Week celebrated in schools across the country">ސްކޫލުތަކުގައި ދިވެހި ބަހުގެ ހަފްތާ ފާހަގަކުރަނީ</h1>
+            </div>
+          </div>
+          <div class="slide">
+            <img src="https://picsum.photos/seed/faqeera-hero2/1200/900" alt="">
+            <div class="cap">
+              <span class="tag" data-en="Environment">ތިމާވެށި</span>
+              <h1 data-en="New campaign launched to protect the marine environment">ކަނޑުގެ ތިމާވެށި ރައްކާތެރިކުރުމަށް އަލަށް ކެމްޕެއިނެއް ފަށައިފި</h1>
+            </div>
+          </div>
+          <div class="slide">
+            <img src="https://picsum.photos/seed/faqeera-hero3/1200/900" alt="">
+            <div class="cap">
+              <span class="tag" data-en="Business">ވިޔަފާރި</span>
+              <h1 data-en="Tourism sector continues to grow">ފަތުރުވެރިކަމުގެ ދާއިރާ ކުރިއަރަމުން ދަނީ</h1>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slider-ctrl">
+        <div class="dots" id="dots"></div>
+        <div class="arrows">
+          <button onclick="go(-1)" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg><span data-en="Previous">ކުރީގެ</span></button>
+          <button onclick="go(1)" aria-label="Next"><span data-en="Next">ކުރިއަށް</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 6l-6 6 6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ads + mini list (left in RTL) -->
+    <aside class="col col-ads">
+      <div class="ad-label" data-en="Advertisement">އިޝްތިހާރު</div>
+      <div class="ad-box">
+        <img src="https://picsum.photos/seed/faqeera-ad/600/380" alt="">
+        <h3 data-en="Your advert here">ތިޔަބޭފުޅުންގެ އިޝްތިހާރު މިތަނުގައި</h3>
+        <p data-en="Reach thousands of readers every day">ކޮންމެ ދުވަހަކު ހާސް ގިނަ ކިޔުންތެރިންނަށް</p>
+        <div class="ad-strip">☎ 960-9819518</div>
+      </div>
+
+      <article class="mini">
+        <img src="https://picsum.photos/seed/faqeera-m1/220/160" alt="">
+        <div>
+          <h4><a href="#" data-en="Large number of children visit the newly opened library">އަލަށް ހުޅުވި ލައިބްރަރީއަށް ގިނަ ކުދިން</a></h4>
+          <div class="meta"><span>💬 27</span><span data-en="13 hrs">13 ގަޑިއިރު</span></div>
+        </div>
+      </article>
+      <article class="mini">
+        <img src="https://picsum.photos/seed/faqeera-m2/220/160" alt="">
+        <div>
+          <h4><a href="#" data-en="Use of solar power increasing across the islands">ރަށްރަށުގައި ސޯލާ ބާރު ބޭނުންކުރުން އިތުރުވަނީ</a></h4>
+          <div class="meta"><span>💬 9</span><span data-en="1 day">1 ދުވަސް</span></div>
+        </div>
+      </article>
+    </aside>
+  </section>
+
+  <!-- LATEST NEWS -->
+  <section class="section" id="latest">
+    <div class="sec-head">
+      <h2 data-en="Latest News">އެންމެ ފަހުގެ ޚަބަރު</h2>
+      <a href="#" data-en="See all ›">ހުރިހާ ޚަބަރެއް ‹</a>
+    </div>
+    <div class="grid-4">
+      <a href="#" class="card"><div class="thumb"><img src="https://picsum.photos/seed/faqeera-c1/640/400" alt=""></div><span class="cat" data-en="Sports">ކުޅިވަރު</span><h3 data-en="National team through to the final">ޤައުމީ ޓީމު ފައިނަލަށް</h3></a>
+      <a href="#" class="card"><div class="thumb"><img src="https://picsum.photos/seed/faqeera-c2/640/400" alt=""></div><span class="cat" data-en="Education">ތައުލީމު</span><h3 data-en="New training programme for young people">ޒުވާނުންނަށް އަލަށް ތަމްރީނު ޕްރޮގްރާމެއް</h3></a>
+      <a href="#" class="card"><div class="thumb"><img src="https://picsum.photos/seed/faqeera-c3/640/400" alt=""></div><span class="cat" data-en="Business">ވިޔަފާރި</span><h3 data-en="Local fish market sees busy weekend">ބަންދު ދުވަސްތަކުގައި މަސް މާރުކޭޓު ބިޒީ</h3></a>
+      <a href="#" class="card"><div class="thumb"><img src="https://picsum.photos/seed/faqeera-c4/640/400" alt=""></div><span class="cat" data-en="Health">ސިއްހަތު</span><h3 data-en="Free health camp held for island residents">ރަށުގެ ރައްޔިތުންނަށް ހިލޭ ސިއްހީ ކޭމްޕެއް</h3></a>
+    </div>
+  </section>
+
+  <!-- SPLIT: list + most read -->
+  <section class="section split" style="padding-top:0">
+    <div>
+      <div class="sec-head"><h2 data-en="Reports">ރިޕޯޓު</h2><a href="#" data-en="See all ›">ހުރިހާ ރިޕޯޓެއް ‹</a></div>
+
+      <article class="list-item">
+        <img src="https://picsum.photos/seed/faqeera-l1/480/300" alt="">
+        <div>
+          <h3><a href="#" data-en="Why reading habits among children matter">ކުދިންގެ ކިޔުމުގެ ޝައުޤު އިތުރުކުރުމުގެ މުހިންމުކަން</a></h3>
+          <p data-en="Teachers share simple ways parents can encourage reading at home.">ގޭގައި ކިޔުމަށް ކުދިންނަށް ހިތްވަރުދެވޭނެ ފަސޭހަ ގޮތްތައް ޓީޗަރުން ހިއްސާކުރައްވައިފި.</p>
+          <div class="meta"><span data-en="6 hrs">6 ގަޑިއިރު</span><span>💬 14</span></div>
+        </div>
+      </article>
+      <article class="list-item">
+        <img src="https://picsum.photos/seed/faqeera-l2/480/300" alt="">
+        <div>
+          <h3><a href="#" data-en="Traditional crafts being kept alive on the islands">ރަށްރަށުގައި ދިވެހި ހުނަރުތައް ދިރުވައި ބަހައްޓަނީ</a></h3>
+          <p data-en="Artisans are teaching the next generation the skills passed down to them.">ކާބަފައިންގެ ހުނަރުތައް އަންނަ ޖީލަށް ދަސްކޮށްދިނުމަށް މަސައްކަތްކުރަމުން ދަނީ.</p>
+          <div class="meta"><span data-en="9 hrs">9 ގަޑިއިރު</span><span>💬 5</span></div>
+        </div>
+      </article>
+      <article class="list-item">
+        <img src="https://picsum.photos/seed/faqeera-l3/480/300" alt="">
+        <div>
+          <h3><a href="#" data-en="Coral reef restoration work shows positive results">ފަރުތައް އަލުން ދިރުވުމުގެ މަސައްކަތުން ރަނގަޅު ނަތީޖާ</a></h3>
+          <p data-en="Divers report healthy new growth on reefs that were damaged.">ގެއްލުން ލިބިފައިވާ ފަރުތަކުގައި އަލުން ހުއިފަތް ހެދެމުން ދާކަމަށް ދައިވަރުން ބުނެފި.</p>
+          <div class="meta"><span data-en="1 day">1 ދުވަސް</span><span>💬 21</span></div>
+        </div>
+      </article>
+    </div>
+
+    <aside>
+      <div class="most-read">
+        <div class="sec-head"><h2 data-en="Most Read">ގިނައިން ކިޔާފައިވާ</h2></div>
+        <ol>
+          <li><a href="#" data-en="Dhivehi Language Week celebrated in schools">ސްކޫލުތަކުގައި ދިވެހި ބަހުގެ ހަފްތާ ފާހަގަކުރަނީ</a></li>
+          <li><a href="#" data-en="Heavy rain floods several roads in Malé">ވާރޭ ވެހުމުން މާލޭގެ މަގުތަކުގައި ފެން އެޅިއްޖެ</a></li>
+          <li><a href="#" data-en="National team through to the final">ޤައުމީ ޓީމު ފައިނަލަށް</a></li>
+          <li><a href="#" data-en="Use of solar power increasing">ސޯލާ ބާރު ބޭނުންކުރުން އިތުރުވަނީ</a></li>
+          <li><a href="#" data-en="New library opens its doors">އަލަށް ލައިބްރަރީއެއް ހުޅުވައިފި</a></li>
+        </ol>
+      </div>
+      <div class="newsletter">
+        <h3 data-en="Newsletter">ނިއުސްލެޓަރ</h3>
+        <p data-en="Get the day's top stories in your inbox.">ދުވަހުގެ މުހިންމު ޚަބަރުތައް ތިޔަބޭފުޅާގެ އީމެއިލަށް.</p>
+        <form onsubmit="event.preventDefault();this.querySelector('button').textContent=lang==='en'?'Thank you!':'ޝުކުރިއްޔާ!'">
+          <input type="email" required placeholder="އީމެއިލް އެޑްރެސް" data-en-ph="Email address" dir="ltr">
+          <button data-en="Subscribe">ސައިން އަޕް</button>
+        </form>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<!-- VIDEOS -->
+<section class="section video-sec" id="videos">
+  <div class="wrap">
+    <div class="sec-head"><h2 data-en="Videos">ވީޑިއޯ</h2><a href="#" data-en="See all ›">ހުރިހާ ވީޑިއޯއެއް ‹</a></div>
+    <div class="grid-4">
+      <a href="#" class="card"><div class="vcard"><img src="https://picsum.photos/seed/faqeera-v1/640/400" alt=""><div class="play"><span>▶</span></div><span class="dur">1:15</span></div><div class="vtitle" data-en="Scenes from the island festival">ރަށު މިހުރާނުގެ މަންޒަރުތައް</div></a>
+      <a href="#" class="card"><div class="vcard"><img src="https://picsum.photos/seed/faqeera-v2/640/400" alt=""><div class="play"><span>▶</span></div><span class="dur">3:42</span></div><div class="vtitle" data-en="Interview: A day in the life of a fisherman">މަސްވެރިއެއްގެ ދުވަހެއް</div></a>
+      <a href="#" class="card"><div class="vcard"><img src="https://picsum.photos/seed/faqeera-v3/640/400" alt=""><div class="play"><span>▶</span></div><span class="dur">2:08</span></div><div class="vtitle" data-en="Highlights: Semi-final match">ސެމީ ފައިނަލް މެޗުގެ ހައިލައިޓްސް</div></a>
+      <a href="#" class="card"><div class="vcard"><img src="https://picsum.photos/seed/faqeera-v4/640/400" alt=""><div class="play"><span>▶</span></div><span class="dur">4:30</span></div><div class="vtitle" data-en="Learning Dhivehi: Thaana letters">ދިވެހި ދަސްކުރުން: ތާނަ އަކުރު</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="align-items:flex-start"><img class="logo-img" src="main-logo.png" alt="FAQEERA"></div>
+        <p style="margin-top:12px" data-en="An independent Dhivehi news site bringing you the latest from the Maldives and around the world.">ރާއްޖެއާއި ދުނިޔޭގެ އެންމެ ފަހުގެ ޚަބަރުތައް ތިޔަބޭފުޅުންނަށް ގެނެސްދޭ މިނިވަން ދިވެހި ޚަބަރު ސައިޓެއް.</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 9h3V5h-3c-2.8 0-4 1.8-4 4.3V11H7v4h3v8h4v-8h3l1-4h-4V9.5c0-.3.2-.5.5-.5z"/></svg></a>
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.5l11.2 14.5z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C3.5 2.3 2.3 3.6 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.2 4.3 1.5 5.6 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c4.3-.2 5.6-1.5 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.2-4.3-1.5-5.6-5.8-5.8C15 2 14.7 2 12 2z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.3-1C16.6 3.6 12 3.6 12 3.6s-4.6 0-7.8.3c-.4.1-1.4.1-2.3 1C1.2 5.6 1 7.2 1 7.2S.8 9 .8 10.9v1.8c0 1.9.2 3.7.2 3.7s.2 1.6.9 2.3c.9.9 2 .9 2.6 1 1.8.2 7.5.2 7.5.2s4.6 0 7.8-.3c.4-.1 1.4-.1 2.3-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.7v-1.8c0-1.9-.2-3.7-.2-3.7zM9.7 14.6V8.3l6 3.2-6 3.1z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4 data-en="Sections">ބައިތައް</h4>
+        <ul>
+          <li><a href="#" data-en="News">ޚަބަރު</a></li>
+          <li><a href="#" data-en="Reports">ރިޕޯޓު</a></li>
+          <li><a href="#" data-en="Business">ވިޔަފާރި</a></li>
+          <li><a href="#" data-en="Sports">ކުޅިވަރު</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-en="About">އަޅުގަނޑުމެން</h4>
+        <ul>
+          <li><a href="#" data-en="About us">ތައާރަފު</a></li>
+          <li><a href="#" data-en="Advertise">އިޝްތިހާރު ކުރުން</a></li>
+          <li><a href="#" data-en="Privacy policy">ޕްރައިވެސީ ސިޔާސަތު</a></li>
+          <li><a href="#" data-en="Terms">ޝަރުތުތައް</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-en="Contact">ގުޅުއްވާ</h4>
+        <ul>
+          <li dir="ltr" style="text-align:start">abdnasir35@gmail.com</li>
+          <li dir="ltr" style="text-align:start">+960 9819518</li>
+          <li data-en="Sh. Lhaimagu, Maldives">ށ. ޅައިމަގު، ދިވެހިރާއްޖެ</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy"><span>© <span id="yr"></span> </span><span data-en="FAQEERA. All rights reserved.">ފަޤީރާ. ހުރިހާ ހައްޤެއް ލިބިގެންވެއެވެ.</span></div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top" onclick="scrollTo({top:0})">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 15l6-6 6 6"/></svg>
+</button>
+
+<script>
+  /* ---------- Language ---------- */
+  let lang = 'dv';
+  const txtEls = document.querySelectorAll('[data-en]');
+  const phEls  = document.querySelectorAll('[data-en-ph]');
+  txtEls.forEach(el => el.dataset.dv = el.innerHTML);
+  phEls.forEach(el => el.dataset.dvPh = el.placeholder);
+
+  function setLang(l){
+    lang = l;
+    const en = l === 'en';
+    document.documentElement.lang = en ? 'en' : 'dv';
+    document.documentElement.dir  = en ? 'ltr' : 'rtl';
+    txtEls.forEach(el => el.innerHTML = en ? el.dataset.en : el.dataset.dv);
+    phEls.forEach(el => el.placeholder = en ? el.dataset.enPh : el.dataset.dvPh);
+    document.getElementById('btn-dv').classList.toggle('active', !en);
+    document.getElementById('btn-en').classList.toggle('active', en);
+    showDate();
+    update();
+    try { localStorage.setItem('faqeera-lang', l); } catch(e){}
+  }
+
+  /* ---------- Date ---------- */
+  const dvMonths = ['ޖެނުއަރީ','ފެބްރުއަރީ','މާރިޗު','އޭޕްރިލް','މެއި','ޖޫން','ޖުލައި','އޮގަސްޓު','ސެޕްޓެމްބަރު','އޮކްޓޫބަރު','ނޮވެމްބަރު','ޑިސެމްބަރު'];
+  const dvDays = ['އާދިއްތަ','ހޯމަ','އަންގާރަ','ބުދަ','ބުރާސްފަތި','ހުކުރު','ހޮނިހިރު'];
+  function showDate(){
+    const d = new Date();
+    document.getElementById('today').textContent = lang === 'en'
+      ? d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})
+      : `${dvDays[d.getDay()]}، ${d.getDate()} ${dvMonths[d.getMonth()]} ${d.getFullYear()}`;
+  }
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* ---------- Slider ---------- */
+  const slides = document.getElementById('slides');
+  const count = slides.children.length;
+  const dots = document.getElementById('dots');
+  let idx = 0, timer;
+  for(let i=0;i<count;i++){
+    const b = document.createElement('button');
+    b.setAttribute('aria-label','Slide '+(i+1));
+    b.onclick = () => { idx = i; update(); restart(); };
+    dots.appendChild(b);
+  }
+  function update(){
+    const dir = document.documentElement.dir === 'rtl' ? 1 : -1;
+    slides.style.transform = `translateX(${dir * idx * 100}%)`;
+    [...dots.children].forEach((d,i)=>d.classList.toggle('active', i===idx));
+  }
+  function go(n){ idx = (idx + n + count) % count; update(); restart(); }
+  function restart(){ clearInterval(timer); timer = setInterval(()=>go(1), 6000); }
+
+  /* ---------- Header helpers ---------- */
+  function toggleSearch(){
+    const p = document.getElementById('searchPanel');
+    p.classList.toggle('open');
+    if(p.classList.contains('open')) p.querySelector('input').focus();
+  }
+  function toggleDrawer(open){
+    document.getElementById('drawer').classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  document.querySelectorAll('.drawer-panel a').forEach(a => a.addEventListener('click', ()=>toggleDrawer(false)));
+
+  const toTop = document.getElementById('toTop');
+  addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > 600));
+
+  /* ---------- Init ---------- */
+  let saved = 'dv';
+  try { saved = localStorage.getItem('faqeera-lang') || 'dv'; } catch(e){}
+  setLang(saved);
+  restart();
+</script>
+</body>
+</html>
